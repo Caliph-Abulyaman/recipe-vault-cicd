@@ -10,7 +10,9 @@ def test_list_recipes_empty(client):
 def test_create_recipe(client):
     response = client.post(
         "/recipes",
-        data=json.dumps({"name": "Omelette", "ingredients": ["egg", "milk"], "steps": ["Beat eggs", "Cook"]}),
+        data=json.dumps(
+            {"name": "Omelette", "ingredients": ["egg", "milk"], "steps": ["Beat eggs", "Cook"]}
+        ),
         content_type="application/json",
     )
 
