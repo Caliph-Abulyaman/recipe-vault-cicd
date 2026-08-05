@@ -1,6 +1,6 @@
 import sqlite3
 
-from flask import g, current_app
+from flask import current_app, g
 
 
 def get_db(database_path):

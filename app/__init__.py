@@ -2,7 +2,7 @@ import os
 
 from flask import Flask
 
-from app.db import init_db, close_db
+from app.db import close_db, init_db
 
 
 def create_app(config=None):
@@ -27,6 +27,7 @@ def create_app(config=None):
     app.teardown_appcontext(close_db)
 
     from app.routes.recipes import bp
+
     app.register_blueprint(bp)
 
     return app
