@@ -3,9 +3,13 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-import pytest
+from dotenv import load_dotenv
 
-from app import create_app
+load_dotenv()
+
+import pytest  # noqa: E402
+
+from app import create_app  # noqa: E402
 
 
 @pytest.fixture
