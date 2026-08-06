@@ -1,11 +1,8 @@
 import os
 
-from dotenv import load_dotenv
 from flask import Flask
 
 from app.db import close_db, init_db
-
-load_dotenv()
 
 
 def create_app(config=None):
