@@ -3,6 +3,7 @@ import json
 from flask import Blueprint, current_app, jsonify, request
 
 from app.db import get_db
+from app.difficulty import difficulty_score
 from app.scoring import rank_recipes
 
 bp = Blueprint("recipes", __name__)
@@ -26,7 +27,15 @@ def create_recipe():
     db.commit()
     new_id = cursor.lastrowid
 
-    return jsonify({"id": new_id, "name": name, "ingredients": ingredients, "steps": steps}), 201
+    return jsonify(
+        {
+            "id": new_id,
+            "name": name,
+            "ingredients": ingredients,
+            "steps": steps,
+            "difficulty_score": difficulty_score(ingredients, steps),
+        }
+    ), 201
 
 
 @bp.route("/recipes", methods=["GET"])
@@ -67,9 +76,12 @@ def pantry_match_route():
 
 
 def _row_to_recipe(row):
+    ingredients = json.loads(row["ingredients"])
+    steps = json.loads(row["steps"])
     return {
         "id": row["id"],
         "name": row["name"],
-        "ingredients": json.loads(row["ingredients"]),
-        "steps": json.loads(row["steps"]),
+        "ingredients": ingredients,
+        "steps": steps,
+        "difficulty_score": difficulty_score(ingredients, steps),
     }
